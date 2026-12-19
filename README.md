@@ -9,13 +9,13 @@ Both implementations live in permanent folders on `main` so GitHub Pages can ser
 | Folder | Status | GitHub Pages URL | Notes |
 | --- | --- | --- | --- |
 | `G_CA_ERP/` | Ready | `https://r2dapps.github.io/demoerp/G_CA_ERP/` | Vanilla JS ES Modules, IndexedDB v1 behind `StorageAdapter` contract, optional 4-digit PIN lock, startup setup screen |
-| `C_CA_ERP/` | In progress | `https://r2dapps.github.io/demoerp/C_CA_ERP/` | Local development in progress (not yet committed or pushed) |
+| `C_CA_ERP/` | Ready | `https://r2dapps.github.io/demoerp/C_CA_ERP/` | Full modular CA Firm Manager implementation (separate `demo/` backup isolated from production) |
 
 ## Branch Strategy
 
 - `main`: Repository overview (`README.md`) plus permanent `G_CA_ERP/` and `C_CA_ERP/` folders for live GitHub Pages hosting.
-- `gemini`: Development branch for `G_CA_ERP/`.
-- `claude`: Local branch initialized for `C_CA_ERP/` work (not pushed yet).
+- `gemini`: Branch for `G_CA_ERP/`.
+- `claude`: Branch for `C_CA_ERP/`.
 
 ## Local Run (`G_CA_ERP`)
 

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'self'; form-action 'self'">
+  <title>CA Firm Manager</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div class="splash" id="splash" role="status" aria-live="polite">
+    <img class="splash__logo" src="assets/img/logo.svg" alt="" width="64" height="64">
+    <div class="splash__name">CA Firm Manager</div>
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="splash__text" id="splash-text">Opening your data</div>
+  </div>
+  <div id="overlay-root"></div>
+
+  <div id="app" class="app" data-sidebar="expanded">
+    <aside class="sidebar" id="sidebar" aria-label="Primary">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo" id="brand-logo" aria-hidden="true"><img src="assets/img/logo.svg" alt=""></span>
+        <span class="sidebar__name" id="brand-name">CA Firm Manager</span>
+      </div>
+      <nav class="sidebar__nav" id="nav"></nav>
+      <div class="sidebar__footer">
+        <button type="button" class="sidebar__collapse" data-action="toggle-sidebar" aria-label="Collapse sidebar">
+          <span data-icon="chevrons-left"></span><span class="sidebar__label">Collapse</span>
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" data-action="close-sidebar"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn topbar__menu" data-action="open-sidebar" aria-label="Open menu"><span data-icon="menu"></span></button>
+        <div class="global-search" id="global-search">
+          <span data-icon="search" class="global-search__icon"></span>
+          <input type="search" id="global-search-input" placeholder="Search clients, PAN, GSTIN, invoices, tasks" autocomplete="off" aria-label="Global search">
+          <div class="global-search__results" id="global-search-results" role="listbox" hidden></div>
+        </div>
+        <div class="topbar__actions">
+          <div class="popover-wrap">
+            <button type="button" class="icon-btn" data-action="toggle-notifications" aria-label="Notifications" id="notif-btn">
+              <span data-icon="bell"></span><span class="badge-dot" id="notif-count" hidden></span>
+            </button>
+            <div class="popover popover--notifications" id="notif-panel" hidden></div>
+          </div>
+          <div class="popover-wrap">
+            <button type="button" class="profile-btn" data-action="toggle-profile" aria-label="Profile menu">
+              <span class="avatar" id="profile-initials">CA</span>
+            </button>
+            <div class="popover popover--menu" id="profile-panel" hidden>
+              <div class="popover__header" id="profile-firm">Firm</div>
+              <a href="#/settings" class="popover__item">Firm settings</a>
+              <a href="#/settings/data" class="popover__item">Backup and restore</a>
+              <a href="#/integrations" class="popover__item">Integrations</a>
+              <a href="#/settings/security" class="popover__item">Security and PIN</a>
+              <button type="button" class="popover__item popover__button" data-action="lock-now" id="lock-now-btn" hidden>Lock now</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="storage-banner" id="storage-banner" hidden></div>
+      <main class="workspace" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <noscript><div class="noscript">This application requires JavaScript. Enable it in your browser settings and reload.</div></noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
