@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G_CA_ERP — CA Firm Manager</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="boot-screen" role="status" aria-live="polite">
+      <img src="assets/logo.svg" alt="G_CA_ERP" width="40" height="40">
+      <div class="spinner"></div>
+      <div class="boot-label">Initializing local database...</div>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="drawer-root"></div>
+  <div id="toast-root" class="toast-container" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:24px;font-family:sans-serif;">JavaScript is required to run G_CA_ERP.</p>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
